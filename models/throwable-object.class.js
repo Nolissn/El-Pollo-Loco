@@ -8,7 +8,7 @@ class ThrowableObject extends MovableObject {
     this.throw(100, 150);
   }
 
-  throw(x, y){
+  throw(x, y) {
     this.x = x;
     this.y = y;
     this.speedY = 30;

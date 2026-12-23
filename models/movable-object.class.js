@@ -16,30 +16,22 @@ class MovableObject extends DrawableObject {
   }
 
   isAboveGround() {
-    if(this instanceof ThrowableObject){
+    if (this instanceof ThrowableObject) {
       return true;
-    } 
+    }
     return this.y < 180;
   }
 
-  drawFrame(ctx) {
-    if (this instanceof Character || this instanceof Chicken) {
-      ctx.beginPath();
-      ctx.lineWidth = "5";
-      ctx.strokeStyle = "blue";
-      ctx.rect(this.x, this.y, this.width, this.height);
-      ctx.stroke();
-    }
+  isColliding(mo) {
+    return (
+      this.x + this.width > mo.x &&
+      this.y + this.height > mo.y &&
+      this.x < mo.x &&
+      this.y < mo.y + mo.height
+    );
   }
 
-  isColliding(mo){
-    return this.x + this.width > mo.x &&
-            this.y + this.height > mo.y &&
-            this.x < mo.x &&
-            this.y < mo.y + mo.height;
-  }
-
-  hit(){
+  hit() {
     this.energy -= 5;
     if (this.energy < 0) {
       this.energy = 0;
@@ -48,13 +40,13 @@ class MovableObject extends DrawableObject {
     }
   }
 
-  isHurt(){
+  isHurt() {
     let timepassed = new Date().getTime() - this.lastHit;
     timepassed = timepassed / 1000;
     return timepassed < 1;
   }
 
-  isDead(){
+  isDead() {
     return this.energy == 0;
   }
 

@@ -28,20 +28,23 @@ class World {
     }, 200);
   }
 
-  checkThrowObjects(){
-    if(this.keyboard.D){
-      let bottle = new ThrowableObject(this.character.x + 100, this.character.y + 100);
+  checkThrowObjects() {
+    if (this.keyboard.D) {
+      let bottle = new ThrowableObject(
+        this.character.x + 100,
+        this.character.y + 100,
+      );
       this.throwableObjects.push(bottle);
     }
   }
 
-  checkCollisions(){
+  checkCollisions() {
     this.level.enemies.forEach((enemy) => {
-        if(this.character.isColliding(enemy)){
-          this.character.hit();
-          this.status.Bar.setPercentage(this.character.energy);
-        }
-      });
+      if (this.character.isColliding(enemy)) {
+        this.character.hit();
+        this.statusBar.setPercentage(this.character.energy);
+      }
+    });
   }
 
   draw() {
@@ -50,9 +53,10 @@ class World {
     this.ctx.translate(this.camera_x, 0);
     this.addObjectsToMap(this.level.backgroundObjects);
 
-    this.ctx.translate(this.camera_x, 0);
+    this.ctx.translate(-this.camera_x, 0);
     this.addToMap(this.statusBar);
     this.ctx.translate(this.camera_x, 0);
+
     this.addToMap(this.character);
     this.addObjectsToMap(this.level.clouds);
     this.addObjectsToMap(this.level.enemies);
