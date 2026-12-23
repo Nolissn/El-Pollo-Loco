@@ -36,6 +36,12 @@ class Character extends MovableObject {
     "img/2_character_pepe/4_hurt/H-42.png",
     "img/2_character_pepe/4_hurt/H-43.png",
   ];
+  animations = {
+    walking: { images: this.IMAGES_WALKING, seconds: 0.5, loop: true },
+    jumping: { images: this.IMAGES_JUMPING, seconds: 1, loop: false },
+    hurt: { images: this.IMAGES_HURT, seconds: 0.3, loop: true },
+    dead: { images: this.IMAGES_DEAD, seconds: 1, loop: false },
+  };
   world;
 
   constructor() {
@@ -72,18 +78,17 @@ class Character extends MovableObject {
     }, 1000 / 60);
 
     setInterval(() => {
-      if (this.isDead()) {
-        this.playAnimation(this.IMAGES_DEAD);
-      } else if (this.isHurt()) {
-        this.playAnimation(this.IMAGES_HURT);
-      } else if (this.isAboveGround()) {
-        this.playAnimation(this.IMAGES_JUMPING);
-      } else {
-        if (this.world.keyboard.RIGHT || this.world.keyboard.LEFT) {
-          this.playAnimation(this.IMAGES_WALKING);
-        }
-      }
-    }, 50);
+      this.setState(this.resolveState());
+      this.playStateAnimation();
+    }, 1000 / 60);
+  }
+
+  resolveState() {
+    if (this.isDead()) return "dead";
+    if (this.isHurt()) return "hurt";
+    if (this.isAboveGround()) return "jumping";
+    if (this.world.keyboard.RIGHT || this.world.keyboard.LEFT) return "walking";
+    return "idle";
   }
 
   jump() {

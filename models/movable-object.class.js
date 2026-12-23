@@ -5,6 +5,7 @@ class MovableObject extends DrawableObject {
   acceleration = 2.5;
   energy = 100;
   lastHit = 0;
+  state;
 
   applyGravity() {
     setInterval(() => {
@@ -53,6 +54,37 @@ class MovableObject extends DrawableObject {
   playAnimation(images) {
     let i = this.currentImage % images.length;
     let path = images[i];
+    this.img = this.imageCache[path];
+    this.currentImage++;
+  }
+
+  setState(newState) {
+    if (this.state === newState) return;
+    this.state = newState;
+    this.currentImage = 0;
+    this.lastFrameTime = 0;
+  }
+
+  playStateAnimation() {
+    let animation = this.animations[this.state];
+    if (!animation) return;
+    if (!this.isNextFrameDue(animation)) return;
+    this.showNextFrame(animation);
+  }
+
+  isNextFrameDue(animation) {
+    let now = new Date().getTime();
+    let timePerImage = (animation.seconds * 1000) / animation.images.length;
+    if (now - this.lastFrameTime < timePerImage) return false;
+    this.lastFrameTime = now;
+    return true;
+  }
+
+  showNextFrame(animation) {
+    let length = animation.images.length;
+    let isFinished = !animation.loop && this.currentImage >= length;
+    if (isFinished) return;
+    let path = animation.images[this.currentImage % length];
     this.img = this.imageCache[path];
     this.currentImage++;
   }
