@@ -67,7 +67,7 @@ class MovableObject extends DrawableObject {
 
   playStateAnimation() {
     let animation = this.animations[this.state];
-    if (!animation) return;
+    if (!animation) return console.error(`Keine Animation für den State "${this.state}" gefunden`);
     if (!this.isNextFrameDue(animation)) return;
     this.showNextFrame(animation);
   }
