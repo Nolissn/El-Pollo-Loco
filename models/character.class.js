@@ -100,6 +100,10 @@ class Character extends MovableObject {
     }, 1000 / 60);
   }
 
+  /**
+   * Determines the current state of the character by priority.
+   * @returns {string} The state: "dead", "hurt", "jumping", "walking" or "idle".
+   */
   resolveState() {
     if (this.isDead()) return "dead";
     if (this.isHurt()) return "hurt";

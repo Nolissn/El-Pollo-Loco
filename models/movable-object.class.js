@@ -1,3 +1,11 @@
+/**
+ * An animation that belongs to a state.
+ * @typedef {Object} StateAnimation
+ * @property {string[]} images - The image paths of the animation.
+ * @property {number} seconds - The duration of one run in seconds.
+ * @property {boolean} loop - Whether the animation repeats.
+ */
+
 class MovableObject extends DrawableObject {
   speed = 0.15;
   otherDirection = false;
@@ -58,6 +66,11 @@ class MovableObject extends DrawableObject {
     this.currentImage++;
   }
 
+  /**
+   * Changes the state and restarts the animation.
+   * Does nothing if the state stays the same.
+   * @param {string} newState - The new state.
+   */
   setState(newState) {
     if (this.state === newState) return;
     this.state = newState;
@@ -65,6 +78,11 @@ class MovableObject extends DrawableObject {
     this.lastFrameTime = 0;
   }
 
+  /**
+   * Plays the animation of the current state.
+   * Skips showNextFrame() if isNextFrameDue() returns false.
+   * Logs an error if the state has no animation.
+   */
   playStateAnimation() {
     let animation = this.animations[this.state];
     if (!animation) return console.error(`Keine Animation für den State "${this.state}" gefunden`);
@@ -72,6 +90,11 @@ class MovableObject extends DrawableObject {
     this.showNextFrame(animation);
   }
 
+  /**
+   * Checks whether the next image of the current state's animation is due and saves the current time if it is.
+   * @param {StateAnimation} animation - The animation of the current state.
+   * @returns {boolean} True if the next image is due.
+   */
   isNextFrameDue(animation) {
     let now = new Date().getTime();
     let timePerImage = (animation.seconds * 1000) / animation.images.length;
@@ -80,6 +103,11 @@ class MovableObject extends DrawableObject {
     return true;
   }
 
+  /**
+   * Shows the next image of the animation.
+   * Animations without a loop stop at their last image, because isFinished is only true when loop is false and the current image index is greater than or equal to the number of images.
+   * @param {StateAnimation} animation - The animation of the current state.
+   */
   showNextFrame(animation) {
     let length = animation.images.length;
     let isFinished = !animation.loop && this.currentImage >= length;
