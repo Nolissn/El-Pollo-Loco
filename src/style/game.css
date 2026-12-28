@@ -1,0 +1,8 @@
+canvas {
+  margin-bottom: auto;
+  background-color: black;
+}
+
+.game_body {
+  background-image: url("../../assets/img/5_background/desert_sunset.svg");
+}
