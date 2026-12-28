@@ -15,6 +15,18 @@ class Character extends MovableObject {
     "assets/img/2_character_pepe/1_idle/idle/I-9.png",
     "assets/img/2_character_pepe/1_idle/idle/I-10.png",
   ];
+  IMAGES_LONG_IDLE = [
+    "assets/img/2_character_pepe/1_idle/long_idle/I-11.png",
+    "assets/img/2_character_pepe/1_idle/long_idle/I-12.png",
+    "assets/img/2_character_pepe/1_idle/long_idle/I-13.png",
+    "assets/img/2_character_pepe/1_idle/long_idle/I-14.png",
+    "assets/img/2_character_pepe/1_idle/long_idle/I-15.png",
+    "assets/img/2_character_pepe/1_idle/long_idle/I-16.png",
+    "assets/img/2_character_pepe/1_idle/long_idle/I-17.png",
+    "assets/img/2_character_pepe/1_idle/long_idle/I-18.png",
+    "assets/img/2_character_pepe/1_idle/long_idle/I-19.png",
+    "assets/img/2_character_pepe/1_idle/long_idle/I-20.png",
+  ];
   IMAGES_WALKING = [
     "assets/img/2_character_pepe/2_walk/W-21.png",
     "assets/img/2_character_pepe/2_walk/W-22.png",
@@ -51,6 +63,7 @@ class Character extends MovableObject {
   ];
   animations = {
     idle: {images: this.IMAGES_IDLE, seconds: 2, loop: true},
+    longIdle: { images: this.IMAGES_LONG_IDLE, seconds: 2, loop: true },
     walking: { images: this.IMAGES_WALKING, seconds: 0.5, loop: true },
     jumping: { images: this.IMAGES_JUMPING, seconds: 1, loop: false },
     hurt: { images: this.IMAGES_HURT, seconds: 0.5, loop: true },
@@ -61,6 +74,7 @@ class Character extends MovableObject {
   constructor() {
     super().loadImage("assets/img/2_character_pepe/2_walk/W-21.png");
     this.loadImages(this.IMAGES_IDLE);
+    this.loadImages(this.IMAGES_LONG_IDLE);
     this.loadImages(this.IMAGES_WALKING);
     this.loadImages(this.IMAGES_JUMPING);
     this.loadImages(this.IMAGES_DEAD);
@@ -102,14 +116,25 @@ class Character extends MovableObject {
 
   /**
    * Determines the current state of the character by priority.
-   * @returns {string} The state: "dead", "hurt", "jumping", "walking" or "idle".
+   * @returns {string} The state: "dead", "hurt", "jumping", "walking", "longIdle" or "idle".
    */
   resolveState() {
     if (this.isDead()) return "dead";
     if (this.isHurt()) return "hurt";
     if (this.isAboveGround()) return "jumping";
     if (this.world.keyboard.RIGHT || this.world.keyboard.LEFT) return "walking";
+    if (this.isLongIdle()) return "longIdle";
     return "idle";
+  }
+
+  /**
+   * Checks whether the character has been idle for at least 15 seconds.
+   * @returns {boolean} True if the character is in long idle.
+   */
+  isLongIdle() {
+    if (this.state === "longIdle") return true;
+    let timePassed = new Date().getTime() - this.stateStartTime;
+    return this.state === "idle" && timePassed >= 15000;
   }
 
   jump() {

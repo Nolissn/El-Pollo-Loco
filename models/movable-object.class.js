@@ -14,6 +14,7 @@ class MovableObject extends DrawableObject {
   energy = 100;
   lastHit = 0;
   state;
+  stateStartTime = 0;
 
   applyGravity() {
     setInterval(() => {
@@ -74,6 +75,7 @@ class MovableObject extends DrawableObject {
   setState(newState) {
     if (this.state === newState) return;
     this.state = newState;
+    this.stateStartTime = new Date().getTime();
     this.currentImage = 0;
     this.lastFrameTime = 0;
   }
