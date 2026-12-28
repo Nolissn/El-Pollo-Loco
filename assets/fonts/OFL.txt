@@ -1,9 +1,8 @@
-Copyright (c) 2011, John Vargas Beltr�n� (www.johnvargasbeltran.com|john.vargasbeltran@gmail.com),
-with Reserved Font Name Boogaloo.
+Copyright (c) 2011 by Gustavo Dipre (gbrenda1987@gmail.com), with Reserved Font Name "Gorditas".
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
-http://scripts.sil.org/OFL
+https://openfontlicense.org
 
 
 -----------------------------------------------------------
