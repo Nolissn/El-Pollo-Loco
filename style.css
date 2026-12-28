@@ -1,20 +1,23 @@
-@font-face {
-  font-family: "Boogaloo";
-  src:
-    url(assets/fonts/boogaloo_regular.woff2) format("woff2"),
-    url(assets/fonts/boogaloo_regular.woff) format("woff");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 body {
   font-family: "Boogaloo", sans-serif;
   display: flex;
   flex-direction: column;
   align-items: center;
+  background-image: url("assets/img/5_background/desert_sunset.svg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+}
+
+h1{
+  color: black;
+  margin-top: auto;
+  margin-bottom: 32px;
+  font-size: 48px;
 }
 
 canvas {
+  margin-bottom: auto;
   background-color: black;
 }
