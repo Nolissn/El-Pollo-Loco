@@ -30,7 +30,7 @@
     <script src="js/main-menu.js" defer></script>
   </head>
   <body onload="initMenu()">
-    <h1>
+    <h1 class="main_menu_title">
       <img
         class="menu_title_svg"
         src="assets/img/9_intro_outro_screens/start/title.svg"
@@ -46,63 +46,65 @@
       />
       Play
     </button>
-    <aside class="tutorial_buttons">
-      <span class="tutorial_buttons_title">Tutorials</span>
-      <p class="tutorial_buttons_text">Dead or Alive</p>
-      <div class="tutorial_buttons_container">
-        <button class="character_tutorial_button">
+    <footer class="menu_footer">
+      <div class="round_buttons">
+        <a
+          class="legal_notice_button"
+          href="src/statics/legal_notice.html"
+          aria-label="Legal Notice"
+          >!</a
+        >
+        <button
+          onclick="toggleMuteButton()"
+          class="mute_button"
+          type="button"
+          aria-label="Mute"
+          id="MuteButtonId"
+        >
+          <img class="sound_icon" src="assets/img/icons/sound.svg" alt="" />
           <img
-            class="character_head_shadow_icon"
-            src="assets/img/icons/pepe.svg"
-            alt="Character tutorial"
+            class="sound_icon_hover"
+            src="assets/img/icons/sound_hover.svg"
+            alt=""
           />
+          <img class="mute_icon" src="assets/img/icons/mute.svg" alt="" />
           <img
-            class="character_head_shadow_icon_hover"
-            src="assets/img/icons/pepe_hover.svg"
-            alt="Character tutorial"
-          />
-        </button>
-        <button class="gameplay_tutorial_button">
-          <img
-            class="chicken_head_shadow_icon"
-            src="assets/img/icons/chicken.svg"
-            alt="Gameplay tutorial"
-          />
-          <img
-            class="chicken_head_shadow_icon_hover"
-            src="assets/img/icons/chicken_hover.svg"
-            alt="Gameplay tutorial"
+            class="mute_icon_hover"
+            src="assets/img/icons/mute_hover.svg"
+            alt=""
           />
         </button>
       </div>
-    </aside>
-    <div class="round_buttons">
-      <a
-        class="legal_notice_button"
-        href="src/statics/legal_notice.html"
-        aria-label="Legal Notice"
-        >!</a
-      >
-      <button
-        onclick="toggleMuteButton()"
-        class="mute_button"
-        type="button"
-        aria-label="Mute"
-        id="MuteButtonId"
-      >
-        <img class="sound_icon" src="assets/img/icons/sound.svg" alt="" />
-        <img
-          class="sound_icon_hover"
-          src="assets/img/icons/sound_hover.svg"
-          alt=""
-        />
-        <img class="mute_icon" src="assets/img/icons/mute.svg" alt="" />
-        <img
-          class="mute_icon_hover"
-          src="assets/img/icons/mute_hover.svg"
-          alt=""
-        />
-      </button>
-    </div>
+      <aside class="tutorial_buttons">
+        <span class="tutorial_buttons_title">Tutorials</span>
+        <p class="tutorial_buttons_text">Dead or Alive</p>
+        <div class="tutorial_buttons_container">
+          <button class="character_tutorial_button">
+            <img
+              class="character_head_shadow_icon"
+              src="assets/img/icons/pepe.svg"
+              alt="Character tutorial"
+            />
+            <img
+              class="character_head_shadow_icon_hover"
+              src="assets/img/icons/pepe_hover.svg"
+              alt="Character tutorial"
+            />
+          </button>
+          <button class="gameplay_tutorial_button">
+            <img
+              class="chicken_head_shadow_icon"
+              src="assets/img/icons/chicken.svg"
+              alt="Gameplay tutorial"
+            />
+            <img
+              class="chicken_head_shadow_icon_hover"
+              src="assets/img/icons/chicken_hover.svg"
+              alt="Gameplay tutorial"
+            />
+          </button>
+        </div>
+      </aside>
+    </footer>
   </body>
 </html>
