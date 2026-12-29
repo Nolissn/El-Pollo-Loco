@@ -62,7 +62,7 @@ class Character extends MovableObject {
     "assets/img/2_character_pepe/4_hurt/H-43.png",
   ];
   animations = {
-    idle: {images: this.IMAGES_IDLE, seconds: 2, loop: true},
+    idle: { images: this.IMAGES_IDLE, seconds: 2, loop: true },
     longIdle: { images: this.IMAGES_LONG_IDLE, seconds: 2, loop: true },
     walking: { images: this.IMAGES_WALKING, seconds: 0.5, loop: true },
     jumping: { images: this.IMAGES_JUMPING, seconds: 1, loop: false },
