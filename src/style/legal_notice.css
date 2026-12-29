@@ -112,7 +112,6 @@ button:hover .back_icon {
 
 @media (orientation: portrait) and (max-width: 630px) {
   .legal_notice_main {
-    background-image: url("../../assets/img/icons/wanted_paper_background_icon.svg");
     padding-top: clamp(64px, calc(29.825dvh - 105.4px), 200px);
   }
 }
@@ -192,5 +191,35 @@ button:hover .back_icon {
 
   .legal_notice_main p:last-child {
     grid-area: 5 / 2;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 680px) {
+  .legal_notice_main {
+    background-image: url("../../assets/img/icons/legal_notice_paper_background_portrait_wide.svg");
+  }
+}
+
+@media (orientation: portrait) and (max-width: 460px) {
+  .legal_notice_main {
+    background-image: url("../../assets/img/icons/legal_notice_paper_background_portrait.svg");
+  }
+}
+
+@media (orientation: landscape) and (max-height: 760px) {
+  .legal_notice_main {
+    background-image: url("../../assets/img/icons/legal_notice_paper_background_landscape_narrow.svg");
+  }
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .legal_notice_main {
+    background-image: url("../../assets/img/icons/legal_notice_paper_background_landscape_medium.svg");
+  }
+}
+
+@media (orientation: landscape) and (max-height: 440px) and (min-width: 700px) {
+  .legal_notice_main {
+    background-image: url("../../assets/img/icons/legal_notice_paper_background_landscape.svg");
   }
 }
