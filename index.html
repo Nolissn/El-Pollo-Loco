@@ -27,8 +27,9 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="src/style/menu.css" />
     <title>El Pollo Loco</title>
+    <script src="js/main-menu.js" defer></script>
   </head>
-  <body>
+  <body onload="initMenu()">
     <h1>
       <img
         class="menu_title_svg"
@@ -75,5 +76,33 @@
         </button>
       </div>
     </aside>
+    <div class="round_buttons">
+      <a
+        class="legal_notice_button"
+        href="src/statics/legal_notice.html"
+        aria-label="Legal Notice"
+        >!</a
+      >
+      <button
+        onclick="toggleMuteButton()"
+        class="mute_button"
+        type="button"
+        aria-label="Mute"
+        id="MuteButtonId"
+      >
+        <img class="sound_icon" src="assets/img/icons/sound.svg" alt="" />
+        <img
+          class="sound_icon_hover"
+          src="assets/img/icons/sound_hover.svg"
+          alt=""
+        />
+        <img class="mute_icon" src="assets/img/icons/mute.svg" alt="" />
+        <img
+          class="mute_icon_hover"
+          src="assets/img/icons/mute_hover.svg"
+          alt=""
+        />
+      </button>
+    </div>
   </body>
 </html>
