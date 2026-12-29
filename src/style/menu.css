@@ -293,3 +293,9 @@
     height: clamp(25px, calc(6.0526dvh + 5.6316px), 48px);
   }
 }
+
+@media (orientation: portrait) and (max-width: 500px) and (min-height: 600px) {
+  .main_menu_title {
+    margin-top: clamp(-16px, calc(38.202dvh - 245.21px), 120px);
+  }
+}
