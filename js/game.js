@@ -58,3 +58,16 @@ window.addEventListener("keyup", (event) => {
     keyboard.D = false;
   }
 });
+
+function homeButtonPressed() {
+  document.getElementById("homeButtonId").blur();
+  document.getElementById("quitDialogId").showModal();
+}
+
+function goToMainMenu() {
+  window.location.href = "index.html";
+}
+
+function closeDialog() {
+  document.getElementById("quitDialogId").close();
+}

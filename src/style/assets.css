@@ -1,0 +1,237 @@
+.play_button,
+.character_tutorial_button,
+.gameplay_tutorial_button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 84px;
+  padding: 0;
+  color: #ffe4b1;
+  background-color: #2c050b;
+  border: 4px solid #ffe4b1;
+  border-radius: 16px;
+  outline: 2px solid #f3631b;
+  outline-offset: -10px;
+  cursor: pointer;
+}
+
+.play_button:hover,
+.character_tutorial_button:hover,
+.gameplay_tutorial_button:hover {
+  color: #2c050b;
+  background-color: #f3631b;
+  outline-color: #2c050b;
+}
+
+.play_button {
+  gap: 16px;
+  width: clamp(240px, calc(26.471vw + 155.29px), 420px);
+  height: clamp(54px, calc(4.4118vw + 39.882px), 84px);
+  font-family: inherit;
+  font-size: clamp(18px, calc(2.0588vw + 11.412px), 32px);
+  font-weight: 700;
+  border-width: clamp(2px, calc(0.29412vw + 1.0588px), 4px);
+  outline-offset: clamp(-10px, calc(-0.44118vw - 5.5882px), -7px);
+}
+
+.character_tutorial_button,
+.gameplay_tutorial_button {
+  width: clamp(50px, calc(5vw + 34px), 84px);
+  height: clamp(50px, calc(5vw + 34px), 84px);
+  border-width: clamp(2px, calc(0.29412vw + 1.0588px), 4px);
+  border-radius: clamp(10px, calc(0.88235vw + 7.1765px), 16px);
+  outline-offset: clamp(-10px, calc(-0.58824vw - 4.1176px), -6px);
+}
+
+.play_icon_default {
+  width: clamp(18px, calc(1.6176vw + 12.824px), 29px);
+  aspect-ratio: 230 / 256;
+}
+
+.play_button:hover .play_icon_default {
+  content: url("../../assets/img/icons/play_hover.svg");
+}
+
+.character_head_shadow_icon {
+  width: clamp(33px, calc(3.2353vw + 22.647px), 55px);
+  height: clamp(29px, calc(2.7941vw + 20.059px), 48px);
+}
+
+.chicken_head_shadow_icon {
+  width: clamp(26px, calc(2.5vw + 18px), 43px);
+  height: clamp(29px, calc(2.7941vw + 20.059px), 48px);
+}
+
+.character_tutorial_button:hover .character_head_shadow_icon {
+  content: url("../../assets/img/icons/pepe_hover.svg");
+}
+
+.gameplay_tutorial_button:hover .chicken_head_shadow_icon {
+  content: url("../../assets/img/icons/chicken_hover.svg");
+}
+
+.round_buttons {
+  display: flex;
+  gap: clamp(6px, calc(1.4706vw + 1.2941px), 16px);
+}
+
+.legal_notice_button,
+.mute_button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(50px, calc(0.88235vw + 47.176px), 56px);
+  height: clamp(50px, calc(0.88235vw + 47.176px), 56px);
+  padding: 0;
+  color: #ffe4b1;
+  background-color: #2c050b;
+  border: clamp(2px, calc(0.29412vw + 1.0588px), 4px) solid #ffe4b1;
+  border-radius: 50%;
+  outline: 2px solid #f3631b;
+  outline-offset: -8px;
+  cursor: pointer;
+}
+
+.legal_notice_button:hover,
+.mute_button:hover {
+  color: #2c050b;
+  background-color: #f3631b;
+  outline-color: #2c050b;
+}
+
+.legal_notice_button {
+  font-size: 24px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sound_icon {
+  width: 24px;
+  height: 24px;
+}
+
+.mute_button:hover .sound_icon {
+  content: url("../../assets/img/icons/sound_hover.svg");
+}
+
+.mute_button.muted .sound_icon {
+  content: url("../../assets/img/icons/mute.svg");
+}
+
+.mute_button.muted:hover .sound_icon {
+  content: url("../../assets/img/icons/mute_hover.svg");
+}
+
+.home_button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(50px, calc(0.88235vw + 47.176px), 56px);
+  height: clamp(50px, calc(0.88235vw + 47.176px), 56px);
+  padding: 0;
+  margin-top: 16px;
+  margin-left: 16px;
+  margin-right: auto;
+  margin-bottom: -72px;
+  background-color: #2c050b;
+  border: clamp(2px, calc(0.29412vw + 1.0588px), 4px) solid #ffe4b1;
+  border-radius: 50%;
+  outline: 2px solid #f3631b;
+  outline-offset: -8px;
+  cursor: pointer;
+}
+
+.home_button:hover {
+  background-color: #f3631b;
+  outline-color: #2c050b;
+}
+
+.home_button_icon {
+  width: 24px;
+  height: 24px;
+}
+
+.home_button:hover .home_button_icon {
+  content: url("../../assets/img/icons/home_hover.svg");
+}
+
+.quit_dialog_close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-left: auto;
+  margin-bottom: 8px;
+  margin-top: -12px;
+  margin-right: -12px;
+  padding: 0;
+  background-color: #2c050b;
+  border: 2px solid #ffe4b1;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.quit_dialog_close:hover {
+  background-color: #f3631b;
+}
+
+.quit_dialog_close_icon {
+  width: 16px;
+  height: 16px;
+}
+
+.quit_dialog_close:hover .quit_dialog_close_icon {
+  content: url("../../assets/img/icons/close_hover.svg");
+}
+
+.quit_dialog_button {
+  width: 120px;
+  height: 48px;
+  color: #2c050b;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  background-color: #ffe4b1;
+  border: 0;
+  border-radius: 24px;
+  cursor: pointer;
+}
+
+.quit_dialog_button:hover {
+  background-color: #f3631b;
+}
+
+.back_button_legal_notice {
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  background-color: #2c050b;
+  border: 4px solid #ffe4b1;
+  border-radius: 50%;
+  outline: 2px solid #f3631b;
+  outline-offset: -8px;
+  cursor: pointer;
+}
+
+.back_button_legal_notice:hover {
+  background-color: #f3631b;
+  outline-color: #2c050b;
+}
+
+.back_button_legal_notice a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.back_icon {
+  width: 24px;
+  height: 24px;
+}
+
+.back_button_legal_notice:hover .back_icon {
+  content: url("../../assets/img/icons/arrow_left_hover.svg");
+}

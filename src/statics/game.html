@@ -26,6 +26,7 @@
     <link rel="stylesheet" href="src/style/standard.css" />
     <link rel="stylesheet" href="src/style/font.css" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="src/style/assets.css" />
     <link rel="stylesheet" href="src/style/game.css" />
     <title>El Pollo Loco</title>
     <script src="models/drawable-object.class.js"></script>
@@ -41,13 +42,71 @@
     <script src="models/throwable-object.class.js"></script>
     <script src="models/endboss.class.js"></script>
     <script src="levels/level1.js"></script>
+    <script src="js/main-menu.js" defer></script>
     <script src="js/game.js" defer></script>
   </head>
-  <body onload="init()">
-    <button class="home_button">
-      <img class="home_button_icon" src="assets/img/icons/home.svg" alt="Home">
+  <body onload="init(); checkMuteButtonState()">
+    <button
+      class="home_button"
+      type="button"
+      id="homeButtonId"
+      onclick="homeButtonPressed()"
+    >
+      <img
+        class="home_button_icon"
+        src="assets/img/icons/home.svg"
+        alt="Home"
+      />
     </button>
-    <h1>Complete the Level!</h1>
-    <canvas id="canvasId" width="720" height="480"> </canvas>
+    <main class="main_container">
+      <h1>Complete the Level!</h1>
+      <canvas id="canvasId" width="720" height="480"> </canvas>
+    </main>
+    <footer class="footer_game_screen">
+      <div class="round_buttons">
+        <a
+          class="legal_notice_button"
+          href="src/statics/legal_notice.html"
+          target="_blank"
+          aria-label="Legal Notice"
+          >!</a
+        >
+        <button
+          onclick="toggleMuteButton(); this.blur()"
+          class="mute_button"
+          type="button"
+          aria-label="Mute"
+          id="MuteButtonId"
+        >
+          <img class="sound_icon" src="assets/img/icons/sound.svg" alt="" />
+        </button>
+      </div>
+    </footer>
+    <dialog
+      class="quit_dialog"
+      id="quitDialogId"
+      aria-labelledby="quitDialogTitleId"
+      closedby="any"
+    >
+      <button
+        class="quit_dialog_close"
+        type="button"
+        aria-label="Close"
+        onclick="closeDialog()"
+      >
+        <img
+          class="quit_dialog_close_icon"
+          src="assets/img/icons/close.svg"
+          alt=""
+        />
+      </button>
+      <p class="quit_dialog_title" id="quitDialogTitleId">
+        Do you really want to quit?
+      </p>
+      <div class="quit_dialog_buttons">
+        <button class="quit_dialog_button" type="button" onclick="goToMainMenu()">Yes</button>
+        <button class="quit_dialog_button" type="button" onclick="closeDialog()">No</button>
+      </div>
+    </dialog>
   </body>
 </html>

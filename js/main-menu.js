@@ -5,9 +5,7 @@ function initMenu() {
 }
 
 function checkMuteButtonState() {
-  if (localStorage.getItem("isMuted") !== null) {
-    safeStateInLocalStorage();
-  } else {
+  if (localStorage.getItem("isMuted") === null) {
     localStorage.setItem("isMuted", false);
   }
   updateMuteButtonIconBasedOnLocalStorage();
