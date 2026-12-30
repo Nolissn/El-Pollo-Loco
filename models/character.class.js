@@ -66,7 +66,7 @@ class Character extends MovableObject {
     longIdle: { images: this.IMAGES_LONG_IDLE, seconds: 2, loop: true },
     walking: { images: this.IMAGES_WALKING, seconds: 0.5, loop: true },
     jumping: { images: this.IMAGES_JUMPING, seconds: 1, loop: false },
-    hurt: { images: this.IMAGES_HURT, seconds: 0.5, loop: true },
+    hurt: { images: this.IMAGES_HURT, seconds: 0.3, loop: true },
     dead: { images: this.IMAGES_DEAD, seconds: 1, loop: false },
   };
   world;
